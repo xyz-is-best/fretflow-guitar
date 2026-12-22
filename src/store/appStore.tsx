@@ -85,6 +85,7 @@ interface AppContextValue {
     bpm?: number;
   }) => void;
   completeLesson: (lessonId: string) => void;
+  completeNode: (nodeId: string, stars: number, xpReward: number, label: string, accuracy: number) => void;
   addCustomSong: (song: SongItem) => void;
   deleteCustomSong: (songId: string) => void;
   setCalibratedNoiseFloor: (value: number) => void;
@@ -290,6 +291,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const completeNode = useCallback(
+    (nodeId: string, stars: number, xpReward: number, label: string, accuracy: number) => {
+      setState((prev) => {
+        const prevStars = prev.nodeStars?.[nodeId] ?? 0;
+        return {
+          ...prev,
+          completedLessons: prev.completedLessons.includes(nodeId)
+            ? prev.completedLessons
+            : [...prev.completedLessons, nodeId],
+          nodeStars: {
+            ...(prev.nodeStars ?? {}),
+            [nodeId]: Math.max(prevStars, Math.max(1, Math.min(3, stars))),
+          },
+        };
+      });
+      logSession({
+        activity: label,
+        durationSec: 120,
+        accuracy,
+        xpEarned: xpReward,
+      });
+    },
+    [logSession]
+  );
+
   const addCustomSong = useCallback((song: SongItem) => {
     setState((prev) => ({
       ...prev,
@@ -370,6 +396,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       recordSongResult,
       logSession,
       completeLesson,
+      completeNode,
       addCustomSong,
       deleteCustomSong,
       setCalibratedNoiseFloor,
@@ -389,6 +416,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       recordSongResult,
       logSession,
       completeLesson,
+      completeNode,
       addCustomSong,
       deleteCustomSong,
       setCalibratedNoiseFloor,

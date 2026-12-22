@@ -164,6 +164,7 @@ export interface SongItem {
   title: string;
   artist: string;
   genre: string;
+  collection?: 'starter' | 'campfire' | 'folk' | 'pop' | 'blues' | 'rock' | 'riffs' | 'melody';
   difficulty: 1 | 2 | 3 | 4 | 5;
   bpm: number;
   timeSignature: '4/4' | '3/4' | '6/8';
@@ -254,6 +255,7 @@ export interface AppState {
   transitions: Record<string, TransitionStat>;
   sessions: PracticeSessionLog[];
   completedLessons: string[];
+  nodeStars?: Record<string, number>;
   xp: number;
   streakDays: number;
   lastPracticeDate: string | null;

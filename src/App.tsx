@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Home,
+  Map,
   Gauge,
   LayoutGrid,
   Music2,
@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { AppProvider, useApp } from './store/appStore';
 import { OnboardingModal } from './components/OnboardingModal';
-import { TodayPage } from './pages/TodayPage';
+import { PathPage } from './pages/PathPage';
 import { TunerPage } from './pages/TunerPage';
 import { ChordsPage } from './pages/ChordsPage';
 import { PlayPage } from './pages/PlayPage';
@@ -19,11 +19,11 @@ import { LabPage } from './pages/LabPage';
 import { ProgressPage } from './pages/ProgressPage';
 import type { NavTab } from './types';
 
-const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Home }> = [
-  { id: 'today', label: 'Today', icon: Home },
-  { id: 'tuner', label: 'Tuner', icon: Gauge },
+const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Map }> = [
+  { id: 'today', label: 'Path', icon: Map },
+  { id: 'play', label: 'Songs', icon: Music2 },
   { id: 'chords', label: 'Chords', icon: LayoutGrid },
-  { id: 'play', label: 'Play', icon: Music2 },
+  { id: 'tuner', label: 'Tuner', icon: Gauge },
   { id: 'lab', label: 'Lab', icon: FlaskConical },
   { id: 'progress', label: 'Stats', icon: BarChart3 },
 ];
@@ -69,7 +69,7 @@ function Shell() {
   const renderPage = () => {
     switch (activeTab) {
       case 'today':
-        return <TodayPage />;
+        return <PathPage />;
       case 'tuner':
         return <TunerPage />;
       case 'chords':
@@ -81,7 +81,7 @@ function Shell() {
       case 'progress':
         return <ProgressPage />;
       default:
-        return <TodayPage />;
+        return <PathPage />;
     }
   };
 

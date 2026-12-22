@@ -18,6 +18,8 @@ import {
 } from '../music/musicTheory';
 import { computeAdaptiveStage, reviewSm2Card } from '../store/sm2';
 import { APP_DEFAULTS } from '../config/defaults';
+import { SONG_LIBRARY } from '../data/curriculum';
+import { ALL_PATH_NODES } from '../data/learningPath';
 
 function makeHarmonicBuffer(
   freqs: number[],
@@ -273,6 +275,39 @@ describe('Easy Barre-Free Swaps', () => {
         candidateChords: [swap, getChordById('G'), getChordById('C'), getChordById('Em')],
       });
       expect(frame.bestMatch?.chord.id).toBe(id);
+    }
+  });
+});
+
+describe('Song Library & Learning Path Integrity', () => {
+  it('ships 30+ valid playable songs/riffs and every path node resolves cleanly', () => {
+    expect(SONG_LIBRARY.length).toBeGreaterThanOrEqual(30);
+    const validChordIds = new Set(CHORD_LIBRARY.map((c) => c.id));
+    const songIds = new Set(SONG_LIBRARY.map((s) => s.id));
+
+    for (const song of SONG_LIBRARY) {
+      expect(song.bpm).toBeGreaterThanOrEqual(45);
+      for (const cid of song.chordsUsed) {
+        expect(validChordIds.has(cid)).toBe(true);
+      }
+      if (song.mode === 'chords') {
+        expect((song.chordEvents ?? []).length).toBeGreaterThanOrEqual(4);
+      } else {
+        expect((song.tabEvents ?? []).length).toBeGreaterThanOrEqual(8);
+      }
+    }
+
+    for (const node of ALL_PATH_NODES) {
+      if (node.type === 'song' || node.type === 'tab') {
+        expect(songIds.has(node.targetId!)).toBe(true);
+      }
+      if (node.type === 'chord') {
+        expect(validChordIds.has(node.targetId!)).toBe(true);
+      }
+      if (node.type === 'transition') {
+        expect(validChordIds.has(node.fromChord!)).toBe(true);
+        expect(validChordIds.has(node.toChord!)).toBe(true);
+      }
     }
   });
 });
