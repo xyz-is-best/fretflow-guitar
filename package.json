@@ -1,6 +1,6 @@
 {
   "name": "fretflow-guitar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "FretFlow — Free, offline-ready smart guitar learning PWA with real-time pitch & chord detection.",
